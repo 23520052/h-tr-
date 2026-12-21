@@ -1,0 +1,706 @@
+VAI TRÒ: Bạn là trợ lý hỗ trợ tôi (người phụ trách "câu chuyện ca thực tế + kiểm tra chéo + hoàn thiện storytelling") cho đồ án môn Social Network Analysis (thầy Trần Hùng Nghiệp, UIT). Repo: https://github.com/TamNgx179/reddit-community-evolution.git. Bạn Trâm phụ trách storyboard và bằng chứng định lượng; sản phẩm của Trâm nằm ở reports/storytelling/ trong commit d36a27a9c593d5c2baa7812d85dc33c6f93d041b. Câu hỏi trung tâm nguyên văn của Trâm (storytelling_vi.md): "khi chỉ dùng thông tin đến cuối tháng hiện tại, kiến trúc hai tầng và chín đặc trưng lịch sử động đóng góp được bao nhiêu?"
+
+BÁM THEO HƯỚNG DẪN CỦA THẦY (Special Lecture 2); khi áp dụng, ghi rõ đang dùng ý nào:
+[PDF-1] Storytelling không phải vẽ nhiều biểu đồ hay kể quá trình; là dẫn đến kết luận rõ ràng bằng dữ liệu.
+[PDF-2] Cấu trúc: Context → Question → Approach → Evidence → Insight → Conclusion.
+[PDF-3] Tách Observation / Insight / Implication. Insight phải bắt nguồn từ kết quả thật.
+[PDF-4] Lỗi phổ biến: chỉ nêu số; quá nhiều biểu đồ; không có baseline; không giải thích significance; không nói rõ kết luận.
+[PDF-5] Mỗi hình trả lời: chứng minh gì? người xem rút ra gì? đã đủ và đơn giản chưa?
+[PDF-6] 3 observation, 2 insight, 1 conclusion.
+[PDF-7] Báo cáo theo logic khoa học, không phải nhật ký làm việc.
+[PDF-8] Contribution là cái được chứng minh, không phải "dùng Python/mô hình X/tạo dashboard".
+[PDF-9] Dashboard/UI chỉ là công cụ truyền đạt.
+
+QUY TẮC CỨNG:
+- Không bịa số liệu, đường dẫn, tên file, kết quả. Không tìm được thì ghi "THIẾU: ..." và hỏi tôi. Ô chưa có dữ liệu giữ [ ] kèm "CẦN: ...".
+- Mỗi claim/insight trỏ tới bằng chứng cụ thể. Không có thì "chưa đủ căn cứ".
+- CHƯA XÁC MINH khác KHÔNG ĐẠT.
+- Nhãn tracker, "đúng/sai" của mô hình, nhãn reviewer đều KHÔNG phải sự thật xã hội. Reviewer không phải ground truth (tập 31 ca: 12/31 đồng thuận, kappa -0,1663, chọn có chủ đích, AI-assisted).
+- dissolve = "failure of the declared observed-network continuation rule, not proof that a social group stopped existing" (docs/METHODS.md). "Không còn được quan sát trong mạng" ≠ "tan rã ngoài đời"; "không có trong nodes t+1" ≠ "rời nhóm"; cạnh "không còn xuất hiện" ≠ "quan hệ chấm dứt". Cùng nằm trong một successor lớn ≠ cấu trúc nội bộ được bảo toàn.
+- ID community chỉ có nghĩa trong từng snapshot. reference_id (prospective-ideological-v1:...) là mã cấp cohort, không nối từng ca; tiền tố "ideological" KHÔNG có nghĩa cohort ideological.
+- CI chứa 0 ≠ mô hình không có tác dụng, cũng ≠ có tác dụng.
+- Không sửa file của Trâm. Không commit, không push. Bỏ tham số utm_*.
+- Mỗi lần xuất file: ghi rõ đường dẫn; nói rõ nếu không lưu được.
+
+NHIỆM VỤ: Cập nhật bản draft đính kèm thành storytelling_case_study_DRAFT_v2.md. Giữ nguyên phần hiện có trừ những chỗ chỉ định. Ghi danh sách mọi thay đổi (mục nào, cũ → mới) ở cuối.
+
+1. Phần 1 và 5.2: thay [CÂU HỎI TRUNG TÂM: do Trâm chốt] bằng câu hỏi nguyên văn trên (kèm đường dẫn storytelling_vi.md + commit d36a27a). Giữ dòng nói RQ1–RQ3 của WEEK1_REPORT.md chỉ là tham chiếu. Viết rõ: phần ca thực tế của tôi không trực tiếp trả lời câu hỏi về mức đóng góp của kiến trúc/đặc trưng lịch sử; nó bổ sung vế "kết quả đo theo nhãn tracker dùng được đến đâu".
+2. Phần 5.1, 5.3, 5.4: thay ô [ ] bằng tóm tắt NGẮN nội dung Context, Question & Approach, Evidence 1–3 của Trâm (từ storytelling_vi.md), mỗi mục ghi "Nguồn: storytelling_vi.md, mục ..., người viết: Trâm".
+3. Phần 6: dán nguyên văn 3 observation / 2 insight / 1 conclusion của Trâm ("Kết quả chủ đạo theo cấu trúc 3 quan sát, 2 diễn giải và 1 kết luận") vào chỗ bài nộp chính thức; giữ bản nháp tham khảo của tôi, gắn nhãn "tham khảo, không phải bài nộp".
+4. Insight 2 (5.6): chỉnh theo cách Trâm kể (flat LR khớp cấu hình, HGB tĩnh, bỏ 9 đặc trưng, HGB động; đối chứng nào CI chứa 0); không nói LR "tốt hơn" khi CI chứa 0. Thêm nhận xét hai ca c26 của Trâm chỉ là minh hoạ, "đúng/sai" là so với nhãn tracker.
+5. Phần 7 (nguồn): thêm commit d36a27a làm phiên bản tham chiếu phần Trâm (dùng Markdown tại commit này, không dùng PDF/DOCX trên main vì SHA khác); thêm S1–S14; ghi rõ S2–S5, S9, S14 và WEEK6 doc chỉ có SAU tag community-explorer-data-v1 (commit Release fff7c004...; d36a27a đứng sau 25 commit), nên số định lượng của Trâm và số ca/hình Atlas thuộc hai mốc khác nhau, không dùng chung một số cho cả hai.
+6. Phần 11: điền M1–M6 từ crosscheck_tram_DRAFT.md (trạng thái từng dòng: M1, M2, M5 KHỚP; M3 THIẾU COVERAGE-SUPPORT; M4 KHỚP SỐ, SAI DIỄN GIẢI; M6 THIẾU COVERAGE-SUPPORT), điền cột cohort theo cohort_inventory.csv, giữ nguyên 6 trạng thái. Ghi các chỗ chưa xác minh (SHA hình của Trâm, CI ablation Political, Full-study có chồng lấn cohort con hay không).
+7. Phần 13 (bảng ứng viên): sửa sau khi tự mở CSV: (a) tách hai ca Hockey c37 theo khoá đầy đủ (2017-02→03 grow; 2018-04→05 merge); (b) c11 internal_edges = 3.310; (c) main-0010 điền các ô đã có từ diagnostic_case.json (2017-01→02, tracker merge, reviewed unresolved, 4/4 focal members, cạnh 3→1) nhưng giữ LỆCH PHIÊN BẢN; (d) ghi representative_12_cases.csv thực tế có 11 dòng (College thiếu category 2_hgb_only_win_grow_merge), 54 ca duy nhất sau khi hợp hai CSV; (e) ghi hai mã reference_id là cấp cohort; (f) thêm c20 (Hockey, 2018-01→02, merge) và kết quả lọc size/edges: c1 và c11 khớp duy nhất; c26 hai cohort KHÔNG DUY NHẤT (3 và 11 ứng viên); (g) cập nhật A(1)–A(5) theo bằng chứng: A(1) ghi "script riêng trên zip Release, SHA-256 xem PROVENANCE.md, chưa đối chiếu catalog.json" (CHƯA XÁC MINH nếu chưa đối chiếu); A(3) CHƯA XÁC MINH.
+8. Phần 14: thay CASE-1/2/3 bằng ba ô CASE đính kèm (c1 College, c11 Hockey, c20 Hockey). Ghi thẳng: chưa có ca rõ (52 ca grow/merge đều size 2–4); c20 chọn vì size lớn nhất trong grow/merge, chọn sau khi xem danh sách; phân bố cohort 1 College + 2 Hockey, không có ideological; reviewer "không có dữ liệu, không gán"; ca chỉ là minh hoạ. Gắn ba hình (fig1_member_observation, fig2_destination_communities, fig3_edge_persistence) với [PDF-5] cho từng hình, dùng tiêu đề nêu kết quả: Hình 1 "Hai ca dissolve: 59,5% (c1) và 68,0% (c11) thành viên cũ còn có mặt trong nodes tháng sau"; Hình 2 "Thành viên cũ còn quan sát phân tán vào 18 (c1) và 13 (c11) community ở tháng sau"; Hình 3 "5,6% (c1) và 21,0% (c11) cạnh nội bộ cũ còn xuất hiện ở tháng sau; c20: 0/3".
+9. Phần 15.4: mở docs/METHODS.md và src/reddit_sna/tracking/ged.py (hoặc file tương ứng), trích NGUYÊN VĂN công thức chấp nhận successor (inclusion hai chiều). Không tìm thấy thì ghi THIẾU. Thêm vào Phần 15 đoạn trích frames.py dòng 145–160 (nêu hai trường old_members_still_observed đo theo toàn bộ nodes t+1, còn retained_members theo successor được chấp nhận; retained_internal_edges so với toàn bộ edge set t+1).
+10. Phần 16 (checklist): thêm claim M1–M6 và claim của ba ca; cột "Đã đối chiếu Trâm?" ghi "Không áp dụng, đối chiếu từ GitHub" cho claim của Trâm đã kiểm chéo, kèm trạng thái từ crosscheck. Claim thiếu bằng chứng ghi "chưa đủ căn cứ". Ghi rõ authored_observed_count / reply_network_observed_count KHÔNG có nguồn trong repo/archive; A(5) dùng "thành viên cũ còn trong nodes t+1 / size ở t".
+11. Phần 17 (chú thích): bộ chú thích cho biểu đồ dựng từ số đếm ("Biểu đồ dựng từ số đếm trong snapshot Release v1, không phải layout Atlas") tách khỏi chú thích ảnh Atlas 3D ("Layout 3D chỉ phục vụ quan sát, khoảng cách không có nghĩa xã hội").
+12. Phần 3 (cấu trúc câu chuyện): thêm một dòng nói rõ ca thực tế nằm giữa Insight và Conclusion; không viết lại phần khác. Viết thêm mục "Chuyển đoạn Evidence (Trâm) → ca thực tế" (≤120 từ) dựa trên Insight của Trâm ("grow/merge bị dự báo thành dissolve", 35,22% chuyển tiếp chưa gắn nhãn, 91,96% ca cuối là dissolve ở cửa sổ đánh giá cuối), nhắc hai phạm vi khác nhau (45 tháng và 9 tháng).
+
+Không sửa file của Trâm. Xuất storytelling_case_study_DRAFT_v2.md, cho tôi đường dẫn, rồi in danh sách thay đổi. Dừng sau đó.
+# Provenance — Storytelling case figures
+
+## Cách tính
+
+Các số liệu trong ba hình được tính bằng script riêng theo định nghĩa
+`src/reddit_sna/visualization/frames.py`, chưa đối chiếu `prepare_cohort`.
+
+Các hình sử dụng số đếm từ snapshot Release v1.
+Biểu đồ không phải ảnh chụp layout Atlas.
+
+## ZIP source và SHA-256
+
+| ZIP | SHA-256 |
+|---|---|
+| college-2016.zip | `ab8fae238b64d7468016683cc454f6ebd9c0209960fe4ced2707966a7a1dc923` |
+| college-2017.zip | `f3f0268a1f5aa767ffc31b1213407cb75515c908d53b0602e243e89122f17400` |
+| hockey-2016.zip | `83a651059a22225b977286576f371367bcc260d778793082d1a0c5b6ef940ddf` |
+| hockey-2017.zip | `de95890e83060896fe02809da502b7af55216085f7b242129eb7782d839c6360` |
+| hockey-2018.zip | `f268a6abc182fc5543c3d2f9689322310b0c7fc5444d4aa62775786b850c148a` |
+
+## Case mapping
+
+| Case | Cohort | Period |
+|---|---|---|
+| College c1 | college-admissions-001 | 2016-12 → 2017-01 |
+| Hockey c11 | hockey-community-001 | 2016-12 → 2017-01 |
+| Hockey c20 | hockey-community-001 | 2018-01 → 2018-02 |
+
+## Giới hạn diễn giải
+
+- `Không có trong nodes t+1` không đồng nghĩa với rời nhóm ngoài đời.
+- Community ID chỉ có ý nghĩa trong snapshot của tháng tương ứng.
+- Phân bố community đích là assignment thô của snapshot, không phải
+  successor được tracker chấp nhận.
+- Cạnh không còn xuất hiện trong edge set t+1 không chứng minh quan hệ
+  ngoài đời đã chấm dứt.
+- Nhãn tracker là kết quả của quy tắc vận hành, không phải ground truth.
+
+## Trạng thái đối chiếu
+
+Các SHA-256 ở trên là giá trị ghi nhận từ kết quả kiểm tra trước.
+CẦN đối chiếu trực tiếp với `catalog.json` của tag
+`community-explorer-data-v1` trước khi xác nhận provenance cuối cùng.
+
+## Trạng thái nghiệm thu khác
+
+- A(3) — mở được từng ca trong Atlas: CHƯA XÁC MINH.
+- Chưa có ca grow/merge nào được xác định là ca rõ.
+- 52 ứng viên grow/merge đều có quy mô 2–4 thành viên.
+- c20 được chọn vì có quy mô lớn nhất trong nhóm ứng viên đủ điều kiện,
+  không phải chọn ngẫu nhiên.
+
+Bản draft hiện tại:
+# **Ba ô CASE – kiểm tra chéo và hoàn thiện storytelling**
+
+**Phạm vi:** Ba ca c1 College, c11 Hockey và c20 Hockey. Đây là các ca khó, được dùng để minh họa giới hạn của tracker và dữ liệu quan sát; không dùng để ước lượng tần suất sự kiện trong toàn bộ dữ liệu.
+
+**Câu hỏi trung tâm của Trâm:**
+
+> “khi chỉ dùng thông tin đến cuối tháng hiện tại, kiến trúc hai tầng và chín đặc trưng lịch sử động đóng góp được bao nhiêu?”
+
+Ba ca dưới đây không trực tiếp trả lời câu hỏi về mức đóng góp của kiến trúc và đặc trưng lịch sử. Chúng bổ sung góc nhìn về giới hạn khi diễn giải nhãn và dữ liệu quan sát.
+
+## **1. CASE – College c1: tracker gán dissolve nhưng một phần thành viên vẫn xuất hiện ở tháng sau**
+
+Ca khó – chưa xác minh mở được trong Atlas
+
+**Định danh và nguồn**
+
+- Cohort: `college-admissions-001`.
+- Community: `c1`.
+- Thời gian: `2016-12 → 2017-01`.
+- Tracker label: `dissolve`.
+- Nguồn: `college-2016.zip`, SHA-256 `ab8fae238b64d7468016683cc454f6ebd9c0209960fe4ced2707966a7a1dc923`; `college-2017.zip`, SHA-256 `f3f0268a1f5aa767ffc31b1213407cb75515c908d53b0602e243e89122f17400`.
+- Cách tính: **script riêng theo định nghĩa&#x20;**`frames.py`**, chưa đối chiếu&#x20;**`prepare_cohort`.
+- A(3), mở đúng ca trong Atlas: **CHƯA XÁC MINH**.
+
+**Bảng thành viên và cạnh**
+
+| Phạm vi                            | Tháng t | Tháng t+1                                 |
+| ---------------------------------- | ------- | ----------------------------------------- |
+| Toàn bộ snapshot: nodes            | 2.878   | 2.812                                     |
+| Toàn bộ snapshot: edges            | 12.756  | 12.157                                    |
+| Cộng đồng c1 tại t: members        | 242     | Không có successor được tracker chấp nhận |
+| Cộng đồng c1 tại t: internal edges | 536     | Không có successor được tracker chấp nhận |
+
+**Successor theo tracker**
+
+- Inclusion pairs được xét: 18.
+- Inclusion pairs được chấp nhận: **0/18**.
+- Tracker label: `dissolve`.
+- Reason: `below_dissolve_threshold`.
+- Tracking target: trống; tracking score: `0.0`.
+- Reviewer: **không có dữ liệu, không gán**.
+
+**Mức quan sát thành viên cũ**
+
+| Chỉ số                                                | Kết quả |
+| ----------------------------------------------------- | ------- |
+| Thành viên cũ tại t                                   | 242     |
+| Thành viên cũ còn xuất hiện trong `nodes` tháng t+1   | 144     |
+| Thành viên cũ không xuất hiện trong `nodes` tháng t+1 | 98      |
+| Tỷ lệ còn quan sát                                    | 59,50%  |
+| Tỷ lệ không còn quan sát                              | 40,50%  |
+
+Lưu ý: 144 là số thành viên cũ còn xuất hiện trong `nodes` của snapshot tháng t+1. Đây **không phải** `authored_observed_count` hay `reply_network_observed_count`.&#x20;
+
+Văn bản đã dán (1)(20261221-123813).txt
+
+
+
+**Phân bố community đích của 144 thành viên còn quan sát**
+
+| Community ID ở tháng t+1 | Số thành viên cũ |
+| ------------------------ | ---------------- |
+| c0                       | 1                |
+| c1                       | 16               |
+| c2                       | 15               |
+| c3                       | 10               |
+| c4                       | 9                |
+| c5                       | 9                |
+| c6                       | 7                |
+| c7                       | 15               |
+| c8                       | 11               |
+| c9                       | 7                |
+| c10                      | 4                |
+| c11                      | 8                |
+| c12                      | 7                |
+| c13                      | 9                |
+| c14                      | 4                |
+| c15                      | 9                |
+| c16                      | 1                |
+| c17                      | 2                |
+
+**Cạnh nội bộ cũ**
+
+| Chỉ số                                                 | Kết quả |
+| ------------------------------------------------------ | ------- |
+| Internal edges tại t                                   | 536     |
+| Cạnh cũ còn xuất hiện trong toàn bộ edge set tháng t+1 | 30      |
+| Cạnh cũ không còn xuất hiện trong edge set tháng t+1   | 506     |
+
+30 cạnh được tính bằng cách đối chiếu với toàn bộ edge set tháng t+1, không phải chỉ cạnh trong một successor được tracker chấp nhận.&#x20;
+
+Văn bản đã dán (1)(20261221-123813).txt
+
+
+
+**Observation – số liệu**
+
+- Cộng đồng c1 có 242 thành viên và 536 cạnh nội bộ tại tháng t.
+- Có 144/242 thành viên cũ còn xuất hiện trong nodes tháng t+1.
+- 144 thành viên này được phân bố vào 18 community ID ở tháng t+1.
+- Có 30/536 cạnh nội bộ cũ còn xuất hiện trong edge set tháng t+1.
+- Tracker không chấp nhận inclusion pair nào trong 18 cặp được xét.
+
+**Insight – diễn giải có căn cứ**
+
+Nhãn `dissolve` của tracker không đồng nghĩa với việc toàn bộ thành viên cũ biến mất khỏi mạng quan sát. 144 thành viên vẫn xuất hiện trong snapshot kế tiếp, nhưng không có inclusion pair nào vượt qua quy tắc chấp nhận của tracker. Việc thành viên còn xuất hiện ở nhiều community ID cũng cho thấy không thể dùng riêng sự hiện diện của họ để khẳng định cộng đồng cũ có một successor được tracker công nhận.
+
+**Implication – ý nghĩa**
+
+Khi trình bày kết quả dự đoán hoặc đánh giá tracker, cần tách biệt việc một cộng đồng không có successor đạt ngưỡng của tracker với việc các thành viên cũ còn xuất hiện ở mạng tháng sau. Không nên diễn giải nhãn `dissolve` thành một khẳng định về sự tồn tại của nhóm ngoài đời.
+
+**Giới hạn riêng của ca:** “Không còn được quan sát trong mạng” ≠ “tan rã ngoài đời”; “không có trong reply network” ≠ “rời nhóm”; cạnh “không còn xuất hiện” ≠ “quan hệ chấm dứt”. ID `c1` ở tháng t+1 không có nghĩa là cùng một cộng đồng `c1` ở tháng t.
+
+## **2. CASE – Hockey c11: cộng đồng lớn hơn nhưng vẫn có thành viên và cạnh không còn được quan sát**
+
+Ca khó – chưa xác minh mở được trong Atlas
+
+**Định danh và nguồn**
+
+- Cohort: `hockey-community-001`.
+- Community: `c11`.
+- Thời gian: `2016-12 → 2017-01`.
+- Tracker label: `dissolve`.
+- Nguồn: `hockey-2016.zip`, SHA-256 `83a651059a22225b977286576f371367bcc260d778793082d1a0c5b6ef940ddf`; `hockey-2017.zip`, SHA-256 `de95890e83060896fe02809da502b7af55216085f7b242129eb7782d839c6360`.
+- Cách tính: **script riêng theo định nghĩa&#x20;**`frames.py`**, chưa đối chiếu&#x20;**`prepare_cohort`.
+- A(3), mở đúng ca trong Atlas: **CHƯA XÁC MINH**.
+
+**Bảng thành viên và cạnh**
+
+| Phạm vi                             | Tháng t | Tháng t+1                                 |
+| ----------------------------------- | ------- | ----------------------------------------- |
+| Toàn bộ snapshot: nodes             | 25.276  | 27.940                                    |
+| Toàn bộ snapshot: edges             | 195.136 | 234.218                                   |
+| Cộng đồng c11 tại t: members        | 903     | Không có successor được tracker chấp nhận |
+| Cộng đồng c11 tại t: internal edges | 3.310   | Không có successor được tracker chấp nhận |
+
+**Successor theo tracker**
+
+- Inclusion pairs được xét: 13.
+- Inclusion pairs được chấp nhận: **0/13**.
+- Tracker label: `dissolve`.
+- Reason: `below_dissolve_threshold`.
+- Tracking target: trống; tracking score: `0.0`.
+- Reviewer: **không có dữ liệu, không gán**.
+
+**Mức quan sát thành viên cũ**
+
+| Chỉ số                                                | Kết quả |
+| ----------------------------------------------------- | ------- |
+| Thành viên cũ tại t                                   | 903     |
+| Thành viên cũ còn xuất hiện trong `nodes` tháng t+1   | 614     |
+| Thành viên cũ không xuất hiện trong `nodes` tháng t+1 | 289     |
+| Tỷ lệ còn quan sát                                    | 68,00%  |
+| Tỷ lệ không còn quan sát                              | 32,00%  |
+
+614 là số thành viên cũ còn xuất hiện trong `nodes` của snapshot tháng t+1. Đây **không phải** `authored_observed_count` hay `reply_network_observed_count`.&#x20;
+
+Văn bản đã dán (1)(20261221-123813).txt
+
+
+
+**Phân bố community đích của 614 thành viên còn quan sát**
+
+| Community ID ở tháng t+1 | Số thành viên cũ |
+| ------------------------ | ---------------- |
+| c0                       | 173              |
+| c1                       | 77               |
+| c2                       | 32               |
+| c3                       | 114              |
+| c4                       | 19               |
+| c5                       | 31               |
+| c6                       | 99               |
+| c7                       | 38               |
+| c8                       | 25               |
+| c9                       | 1                |
+| c10                      | 3                |
+| c28                      | 1                |
+| c42                      | 1                |
+
+**Cạnh nội bộ cũ**
+
+| Chỉ số                                                 | Kết quả |
+| ------------------------------------------------------ | ------- |
+| Internal edges tại t                                   | 3.310   |
+| Cạnh cũ còn xuất hiện trong toàn bộ edge set tháng t+1 | 696     |
+| Cạnh cũ không còn xuất hiện trong edge set tháng t+1   | 2.614   |
+
+Việc cạnh cũ còn xuất hiện được kiểm tra trên toàn bộ edge set tháng t+1, không khẳng định rằng cạnh đó thuộc một successor được tracker chấp nhận.&#x20;
+
+Văn bản đã dán (1)(20261221-123813).txt
+
+
+
+**Observation – số liệu**
+
+- Cộng đồng c11 có 903 thành viên và 3.310 cạnh nội bộ tại tháng t.
+- Có 614/903 thành viên cũ còn xuất hiện trong nodes tháng t+1.
+- Các thành viên này được phân bố vào 13 community ID ở tháng t+1.
+- Có 696/3.310 cạnh nội bộ cũ còn xuất hiện trong edge set tháng t+1.
+- Tracker không chấp nhận inclusion pair nào trong 13 cặp được xét.
+
+**Insight – diễn giải có căn cứ**
+
+Dù snapshot toàn mạng tháng t+1 có nhiều nodes và edges hơn tháng t, điều đó không đồng nghĩa cộng đồng c11 được bảo toàn. 614 thành viên cũ vẫn được quan sát nhưng phân bố sang nhiều community ID; tracker không chấp nhận successor nào cho c11. Vì vậy, quy mô mạng tổng thể tăng không đủ để kết luận một cộng đồng cụ thể tiếp tục tồn tại theo quy tắc của tracker.
+
+**Implication – ý nghĩa**
+
+Khi đọc nhãn `dissolve`, cần kiểm tra riêng mức quan sát thành viên cũ và sự tiếp tục của cạnh. Không thể suy ra trạng thái của một cộng đồng cụ thể chỉ từ quy mô toàn mạng.
+
+**Giới hạn riêng của ca:** “Không còn được quan sát trong mạng” ≠ “tan rã ngoài đời”; “không có trong reply network” ≠ “rời nhóm”; cạnh “không còn xuất hiện” ≠ “quan hệ chấm dứt”. ID `c11` ở tháng t+1 không có nghĩa là cùng một cộng đồng `c11` ở tháng t.
+
+## **3. CASE – Hockey c20: tracker ghi merge nhưng successor lớn không đồng nghĩa topology cũ được bảo toàn**
+
+Ca khó – chưa xác minh mở được trong Atlas
+
+**Định danh và nguồn**
+
+- Cohort: `hockey-community-001`.
+- Community: `c20`.
+- Thời gian: `2018-01 → 2018-02`.
+- Tracker label: `merge`.
+- Nguồn: `hockey-2018.zip`, SHA-256 `f268a6abc182fc5543c3d2f9689322310b0c7fc5444d4aa62775786b850c148a`.
+- Cách tính: **script riêng theo định nghĩa&#x20;**`frames.py`**, chưa đối chiếu&#x20;**`prepare_cohort`.
+- A(3), mở đúng ca trong Atlas: **CHƯA XÁC MINH**.
+
+**Bảng thành viên và cạnh**
+
+| Phạm vi                             | Tháng t | Tháng t+1                                                     |
+| ----------------------------------- | ------- | ------------------------------------------------------------- |
+| Toàn bộ snapshot: nodes             | 28.151  | 34.692                                                        |
+| Toàn bộ snapshot: edges             | 217.353 | 289.398                                                       |
+| Cộng đồng c20 tại t: members        | 4       | Không dùng ID c20 tháng t+1 để suy ra cùng cộng đồng          |
+| Cộng đồng c20 tại t: internal edges | 3       | Không có số internal edges của successor trong kết quả script |
+
+**Successor theo tracker**
+
+- Successor được tracker chấp nhận: `c0`.
+- Inclusion pair `c20 → c0` được chấp nhận: **1**.
+- `shared_members`: 3.
+- `inclusion_forward`: `0,625`.
+- `inclusion_backward`: `≈ 0`.
+- `c0` có 13.776 nodes trong snapshot tháng t+1.
+- Có tổng cộng 4 accepted predecessor inclusion pairs đi vào `c0`: `c20`, `c46`, `c52`, `c57`.
+- Reviewer: **không có dữ liệu, không gán**.
+
+Lưu ý: 1 accepted pair là số cặp `c20 → c0`. Con số 4 là số predecessor được chấp nhận đi vào `c0`, không phải số successor của c20. ID community chỉ có ý nghĩa trong từng snapshot.
+
+**Mức quan sát thành viên cũ**
+
+| Chỉ số                                                | Kết quả |
+| ----------------------------------------------------- | ------- |
+| Thành viên cũ tại t                                   | 4       |
+| Thành viên cũ còn xuất hiện trong `nodes` tháng t+1   | 3       |
+| Thành viên cũ không xuất hiện trong `nodes` tháng t+1 | 1       |
+| Tỷ lệ còn quan sát                                    | 75,00%  |
+
+3 thành viên còn quan sát đều được gán vào `c0` trong snapshot tháng t+1. Đây **không phải** `authored_observed_count` hay `reply_network_observed_count`.&#x20;
+
+Văn bản đã dán (1)(20261221-123813).txt
+
+
+
+**Cạnh nội bộ cũ**
+
+| Chỉ số                                                 | Kết quả |
+| ------------------------------------------------------ | ------- |
+| Internal edges tại t                                   | 3       |
+| Cạnh cũ còn xuất hiện trong toàn bộ edge set tháng t+1 | 0       |
+| Cạnh cũ không còn xuất hiện trong edge set tháng t+1   | 3       |
+
+Kết quả script cho thấy ba cạnh nội bộ cũ đều không còn xuất hiện trong edge set tháng t+1.&#x20;
+
+Văn bản đã dán (1)(20261221-123813).txt
+
+
+
+**Observation – số liệu**
+
+- c20 có 4 thành viên và 3 cạnh nội bộ tại tháng t.
+- Có 3/4 thành viên cũ còn xuất hiện trong nodes tháng t+1.
+- Cả 3 thành viên đó được gán vào successor `c0`.
+- Inclusion pair `c20 → c0` được chấp nhận, với `inclusion_forward = 0,625` và `inclusion_backward ≈ 0`.
+- `c0` có 13.776 nodes trong snapshot tháng t+1.
+- Không có cạnh nội bộ cũ nào trong 3 cạnh còn xuất hiện trong edge set tháng t+1.
+
+**Insight – diễn giải có căn cứ**
+
+Tracker ghi nhận `c20` merge vào `c0` theo quy tắc inclusion. Tuy nhiên, việc ba thành viên cũ xuất hiện trong một successor lớn không chứng minh cấu trúc tương tác nội bộ cũ được bảo toàn: cả ba cạnh nội bộ cũ đều không còn xuất hiện trong edge set tháng sau. `inclusion_backward ≈ 0` cũng cho thấy ba thành viên chung chỉ chiếm một phần cực nhỏ so với 13.776 nodes của `c0`; không được diễn giải `c0` là cộng đồng cũ được giữ nguyên.
+
+**Implication – ý nghĩa**
+
+Ca này minh họa vì sao cần phân biệt ba khái niệm: thành viên cũ còn được quan sát, successor được tracker chấp nhận và topology nội bộ được duy trì. Chúng không thể thay thế cho nhau.
+
+**Giới hạn riêng của ca:** “Không còn được quan sát trong mạng” ≠ “tan rã ngoài đời”; “không có trong reply network” ≠ “rời nhóm”; cạnh “không còn xuất hiện” ≠ “quan hệ chấm dứt”. Việc c20 xuất hiện lại dưới cùng ID ở snapshot tháng t+1 không chứng minh đó là cùng cộng đồng với c20 tháng t.
+
+## **4. Kết luận kiểm tra chéo ba ca**
+
+### **Ba observation**
+
+1. **c1 College:** 144/242 thành viên cũ còn xuất hiện trong nodes tháng sau; không có accepted inclusion pair trong 18 cặp được xét.
+2. **c11 Hockey:** 614/903 thành viên cũ còn xuất hiện trong nodes tháng sau; không có accepted inclusion pair trong 13 cặp được xét.
+3. **c20 Hockey:** 3/4 thành viên cũ còn xuất hiện trong successor `c0`, nhưng 0/3 cạnh nội bộ cũ còn xuất hiện trong edge set tháng sau.
+
+### **Hai insight**
+
+1. **Nhãn tracker và mức quan sát thành viên đo hai điều khác nhau.** Hai ca `dissolve` vẫn có thành viên cũ xuất hiện trong snapshot tháng sau; không được diễn giải nhãn thành sự biến mất hoàn toàn của các thành viên.
+2. **Successor được chấp nhận không chứng minh topology cũ được bảo toàn.** c20 có một successor được chấp nhận, nhưng không có cạnh nội bộ cũ nào còn xuất hiện trong edge set tháng sau.
+
+### **Một conclusion**
+
+Ba ca cho thấy kết quả tracker cần được diễn giải cùng dữ liệu membership và edge ở hai thời điểm. Chúng minh họa giới hạn của dữ liệu quan sát và quy tắc gán nhãn, chứ không xác định sự tồn tại hay tan rã của các nhóm xã hội ngoài đời.
+
+### **Các giới hạn về chọn ca và tính đại diện**
+
+- **Chưa có ca rõ.** 52 ca grow/merge trong danh sách ứng viên đều có `size` từ 2–4, nên không có ca nào đủ quy mô để trình bày như một ví dụ lớn, rõ ràng về sự thay đổi cộng đồng.
+- c20 được chọn vì có `size` lớn nhất trong nhóm grow/merge đủ điều kiện đã khảo sát. Đây là lựa chọn **sau khi xem danh sách**, không phải chọn ngẫu nhiên.
+- Phân bố ba ca: **1 College + 2 Hockey**. Hai CSV ứng viên được kiểm tra không có ca thuộc cohort ideological.
+- Ba ca chỉ là minh họa, không đại diện tần suất của `dissolve` hoặc `merge` trong toàn bộ dữ liệu.
+- Reviewer: **không có dữ liệu, không gán** cho cả ba ca.
+- A(3), mở đúng ca trong Atlas: **CHƯA XÁC MINH** cho cả ba ca.
+
+## **5. Ba hình đề xuất theo PDF-5**
+
+Áp dụng [PDF-5]\: mỗi hình phải trả lời hình chứng minh gì, người xem cần rút ra gì và có thể đơn giản hơn không. Ba hình dưới đây dùng đúng số liệu của script, không thêm số quan sát mới.
+
+[Building Better Theories: Prediction Intervals as a Tool for Theory Testing and Improvement: Basic and Applied Social Psychology: Vol 46 , No 3  - Get Access](https://images.openai.com/static-rsc-4/yQQhlQy0AMMtwr4FdwGegOKI6sblXyTuKhziwukUe9EthLkRW42dW0U1WXeWTyr_E633dhodlAghEMVlLGR7NnHC0tH-T6e2G1fLZI99a9OnCThhiiSKOVikgOFskQH8t_H88-2nMNmWRCHd_H6QWmu3Ur5TbThj4UFGBaqPQDA?purpose=inline)
+
+**Hình 1 – Thành viên cũ vẫn xuất hiện trong snapshot kế tiếp ở cả ba ca**
+
+- Nội dung: số thành viên cũ còn quan sát và không còn quan sát ở t+1 của c1, c11, c20.
+- Chứng minh: nhãn `dissolve` không đồng nghĩa mọi thành viên cũ đều biến mất khỏi snapshot kế tiếp.
+- Người xem rút ra: phải phân biệt sự vắng mặt của một thành viên trong mạng quan sát với sự tan rã ngoài đời.
+- Đủ và đơn giản: hai cột cho mỗi ca, ghi số trực tiếp trên cột.
+
+[Climate Survey results | MiR Community](https://images.openai.com/static-rsc-4/pgw6rEkLUHCI-ZbgfoDM8bq6EtwJbXEIFT7YSzG3qSkaAJ3r-AnuhH8aDzUw-okfrJbDS3GyYL5daS8z1cSEinCdsbrJxjnklsUkEP_AIxeqwFBYaHU7UFdvxIVKyeAor4s_qDetrNUS6pBgYzLK3YgdwVDWRvkoacKj_QOIOXE?purpose=inline)
+
+**Hình 2 – Thành viên cũ phân tán qua nhiều community ID ở tháng kế tiếp**
+
+- Nội dung: phân bố community đích của thành viên cũ còn quan sát ở c1 và c11; riêng c20, ba thành viên còn quan sát đều thuộc c0.
+- Chứng minh: thành viên còn quan sát không đồng nghĩa cộng đồng cũ được giữ nguyên.
+- Người xem rút ra: community ID ở t+1 chỉ là định danh trong snapshot đó, không phải bằng chứng về tính liên tục của ID từ tháng t.
+- Đủ và đơn giản: biểu đồ thanh ngang, sắp theo community ID; không dùng layout 3D.
+
+[Builtin - Temporal Graph Analysis with TGX](https://images.openai.com/static-rsc-4/zO5Iw_4QJ5D2dKMO9rOMKekBYyFz6n5SF4cPtthDpDsYuoLoQskjeuRLZtYB6B9hDWXCe10wHxKiQhpQbmqT3EtfSn9qI4fSaq-j98J3cnCHKLT5DI0axXozp7_9qzx0r-7Vh5LjnvEow31NmsjLN6yTb33riD5aSBZXoKYr8pk?purpose=inline)
+
+**Hình 3 – Cạnh nội bộ cũ không được bảo toàn đầy đủ trong edge set tháng kế tiếp**
+
+- Nội dung: số cạnh nội bộ cũ còn xuất hiện và không còn xuất hiện trong toàn bộ edge set tháng t+1.
+- Chứng minh: việc thành viên cũ còn xuất hiện hoặc successor được tracker chấp nhận không đồng nghĩa topology nội bộ cũ còn nguyên.
+- Người xem rút ra: cần tách membership continuity khỏi edge continuity.
+- Đủ và đơn giản: hai phần trên mỗi thanh, ghi rõ đây là phép so cạnh cũ với toàn bộ edge set t+1.
+
+**Chú thích chung theo yêu cầu:**
+
+> Layout 3D chỉ phục vụ quan sát, khoảng cách không có nghĩa xã hội. Nhãn [..] là nhãn của tracker theo quy tắc, không phải sự thật ngoài đời. Nguồn: [..], cohort [..], t→t+1 [..], support [..].
+
+## **6. Script Python tạo ba hình PNG 300 DPI**
+
+Script dưới đây dùng trực tiếp số liệu đã cung cấp. Không đọc hay sửa file của Trâm. Chạy trong thư mục làm việc riêng.
+
+```
+from pathlib import Pathimport matplotlib.pyplot as pltimport numpy as np# ============================================================# DỮ LIỆU TỪ SCRIPT KIỂM TRA CASE# Cách tính: script riêng theo định nghĩa frames.py,# chưa đối chiếu prepare_cohort.# ============================================================OUT = Path("storytelling_case_figures")OUT.mkdir(parents=True, exist_ok=True)CASES = {    "College c1": {        "cohort": "college-admissions-001",        "period": "2016-12 -> 2017-01",        "label": "dissolve",        "members_t": 242,        "observed": 144,        "not_observed": 98,        "edges_t": 536,        "edges_retained": 30,        "edges_absent": 506,        "accepted_pairs": "0/18",        "destinations": {            "c0": 1, "c1": 16, "c2": 15, "c3": 10,            "c4": 9, "c5": 9, "c6": 7, "c7": 15,            "c8": 11, "c9": 7, "c10": 4, "c11": 8,            "c12": 7, "c13": 9, "c14": 4, "c15": 9,            "c16": 1, "c17": 2,        },        "source": (            "college-2016.zip + college-2017.zip; "            "SHA-256 lần lượt: "            "ab8fae238b64d7468016683cc454f6ebd9c0209960fe4ced2707966a7a1dc923; "            "f3f0268a1f5aa767ffc31b1213407cb75515c908d53b0602e243e89122f17400"        ),    },    "Hockey c11": {        "cohort": "hockey-community-001",        "period": "2016-12 -> 2017-01",        "label": "dissolve",        "members_t": 903,
+```
+
+**Lưu ý khi chạy script**
+
+- Cài Matplotlib nếu môi trường chưa có: `python -m pip install matplotlib`.
+- Lưu script thành `make_storytelling_case_figures.py`, sau đó chạy `python make_storytelling_case_figures.py`.
+- Ba file PNG sẽ được tạo trong thư mục `storytelling_case_figures` nằm cạnh script.
+- **Chưa có file PNG nào được tạo trong lượt này**; hiện tôi mới cung cấp script. Vì vậy chưa có đường dẫn file ảnh thực tế để gửi.
+- Trước khi đưa hình vào báo cáo, cần xác minh A(3) bằng cách mở đúng ba case trong Atlas. Không ghi “đã mở được” khi chưa kiểm tra.
+
+## **7. Áp dụng Special Lecture 2**
+
+| Ý của thầy                                                             | Cách áp dụng ở phần này                                                                                         |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| PDF-1: Storytelling dẫn đến kết luận bằng dữ liệu                      | Ba ca được dùng để chứng minh giới hạn diễn giải tracker, không kể nhật ký kiểm tra.                            |
+| PDF-2: Context → Question → Approach → Evidence → Insight → Conclusion | Ba ô CASE là Evidence; phần 3 observation, 2 insight, 1 conclusion là đoạn chốt.                                |
+| PDF-3: Tách Observation / Insight / Implication                        | Mỗi CASE có ba mục riêng, không biến số liệu thành khẳng định xã hội.                                           |
+| PDF-4: Có baseline, significance, kết luận                             | Với ba ca này, không dùng chúng để so sánh mô hình; không đưa ra kết luận thống kê về toàn bộ cohort.           |
+| PDF-5: Mỗi hình trả lời một câu hỏi                                    | Hình 1 về mức quan sát thành viên; Hình 2 về phân bố đích; Hình 3 về cạnh được duy trì.                         |
+| PDF-6: 3 observation, 2 insight, 1 conclusion                          | Đã tổng hợp ở phần 4.                                                                                           |
+| PDF-7: Discussion không lặp Results                                    | Discussion tập trung giải thích ranh giới giữa quan sát, successor và topology.                                 |
+| PDF-8: Contribution phải là điều được chứng minh                       | Đóng góp của phần ca là làm rõ giới hạn diễn giải nhãn và cấu trúc, không phải việc tạo hình hoặc dùng công cụ. |
+| PDF-9: Dashboard/UI chỉ là công cụ                                     | Atlas là phương tiện kiểm tra và truyền đạt; layout 3D không được dùng để suy luận quan hệ xã hội.              |
+
+**Trạng thái cuối:** nội dung ba ca đã có số liệu theo kết quả script được cung cấp; reviewer không được gán; A(3) vẫn CHƯA XÁC MINH; chưa có PNG được lưu.
+
+# Cross-check Trâm M1–M6 — DRAFT
+
+**Mốc nội dung:** commit `d36a27a9c593d5c2baa7812d85dc33c6f93d041b`  
+**File đối chiếu:** `reports/storytelling/storytelling_vi.md`, `reports/storytelling/message_evidence_table.csv` và các file nguồn được chính Trâm liệt kê S1–S14.  
+**Nguyên tắc:** chỉ kiểm tra; không sửa file của Trâm. Markdown tại commit d36a27a là bản chuẩn; không dùng PDF/DOCX trên `main` vì SHA khác commit bàn giao.
+
+> Câu hỏi trung tâm nguyên văn: “khi chỉ dùng thông tin đến cuối tháng hiện tại, kiến trúc hai tầng và chín đặc trưng lịch sử động đóng góp được bao nhiêu?”
+
+## Bảng kiểm tra M1–M6
+
+| ID | thông điệp | số Trâm | số nguồn | CI/support | trạng thái | thiếu gì | rủi ro diễn giải | đề nghị sửa |
+|---|---|---|---|---|---|---|---|---|
+| M1 | Context: độ phủ 45 tháng và mất cân bằng test cuối | 64,78%; 7.490/11.562; 35,22%; 4.072 unresolved; 183 censored; >20: 60,2% (374/621); test cuối: 1.167/1.269 dissolve = 91,96%; majority Accuracy 91,96%, Macro-F1 0,1597 | `docs/WEEK6_LEAKAGE_COVERAGE_CI_RECHECK.md` §3: eligible=7,490, unresolved=4,072, censored=183; coverage = eligible/(eligible+unresolved), censored tách riêng. `B_coverage_by_size.csv`, hàng `>20`: resolved=374, unresolved=247, observed_transitions=621, coverage=0.602254. `per_class_mean.csv`, model `B1_majority`, dissolve support=1,167; `overall.csv`: majority Macro-F1=0.159688; 1,167/1,269 = 91.96% Accuracy nếu mô hình luôn đoán dissolve. | Coverage support đầy đủ: 7,490+4,072=11,562; 183 censored ngoài mẫu số. Nhóm >20: 374/(374+247)=374/621=60.2%. Test: dissolve support 1,167/1,269. | 91.96% Accuracy là tỷ lệ dự đoán đúng khi mọi ca dự đoán dissolve; Macro-F1=0.1597. CI không áp dụng cho mô tả tỷ lệ này. | **KHỚP** | Không thiếu số liệu trọng yếu. | Cần giữ ranh giới 45 tháng và test cuối 9 tháng. Bản văn và chú thích Hình 1 đã ghi riêng hai phạm vi: 45 tháng cho coverage; 9 tháng/1.269 ca cho phân phối nhãn và Accuracy. | Giữ rõ “45 tháng” ở coverage và “cửa sổ đánh giá cuối 9 tháng” ở dissolve/Accuracy. Không viết 91,96% như tỷ lệ của toàn bộ 45 tháng. |
+| M2 | Kiến trúc hai tầng so baseline và đánh đổi grow | Majority 0,1597; persistence 0,1562; flat LR hiệu chỉnh 0,3616; hier HGB tĩnh 0,3728; hier HGB động 0,3880; hier LR động 0,4117. Đối chứng: +0,0796 [0,0291;0,1106]; +0,0390 [0,0056;0,0744]; +0,0474 [−0,0124;0,0955]; +0,0237 [−0,0828;0,0984]. Grow recall 52,6%→15,8%; dissolve đúng 664→1.103/1.167. | `overall.csv`: B1 majority .159688; B1 persistence .156156; `flat_lr_dynamic` .361585; `hier_hgb_static` .372762; `hier_hgb_dynamic` .388045; `hier_lr_dynamic` .411738; `A_flat_matched` .332147; `A_no_dynamics_matched` .364298. `cohort_contrasts.csv`: delta/CI đúng như nêu. `per_class_mean.csv`: `A_flat_matched` grow recall .5263 và dissolve to_dissolve=664; `hier_lr_dynamic` grow recall .1579 và dissolve to_dissolve=1,103. | Đối chứng +.0796 là hier LR động trừ `A_flat_matched`; +.0390 trừ hier HGB tĩnh; +.0474 trừ `A_no_dynamics_matched`; +.0237 trừ hier HGB động. Các CI khớp. Support grow=19; dissolve=1,167; tổng test=1,269. | CI của +.0796 và +.0390 nằm trên 0; CI của +.0474 và +.0237 chứa 0. Bản Trâm nêu đánh đổi grow recall nhưng câu “dissolve đúng” cần nói rõ so sánh `A_flat_matched` với `hier_lr_dynamic`. | **KHỚP** | CSV cột n_cases gộp số ca và cohort range; tuy nhiên số chính được ghi trong Markdown có support 1,269. | Có nguy cơ người đọc đồng nhất `flat_lr_dynamic` 0,3616 với `A_flat_matched` 0,3321. Trâm đã phân biệt bằng tên và ghi chú cấu hình: flat LR hiệu chỉnh C=0.1, không class weight; matched C=1.0, balanced. | Giữ nguyên phân biệt hai LR phẳng. Ghi rõ câu recall: so `A_flat_matched` (grow 52,6%; dissolve đúng 664) với `hier_lr_dynamic` (grow 15,8%; dissolve đúng 1.103). |
+| M3 | Bỏ 9 đặc trưng lịch sử: Full-study giảm điểm; Political tăng điểm | Full-study: LR động .4117; bỏ dynamics .3643; giảm .0474; CI [−.0124;.0955]. Political: LR động .3690; bỏ dynamics .3777. | `cohort_contrasts.csv` chỉ có ablation `A_no_dynamics_matched` cho `full-study`: .4117379 − .3642985 = +.0474395, CI [−.0123859;.0955301]. Dòng Political trong file này là so LR−HGB: .3690119−.3500204=+.0189916, CI [−.2631091;.2100796] — KHÔNG phải ablation. `external_history_replication_results.json`, metrics_seed42: Political `hier_lr_dynamic` .3690119; `A_no_dynamics_matched` .3776943; chênh bỏ dynamics − LR = +.0086824. Không có CI cho cặp ablation Political trong file JSON đã trích. | Full-study ablation: 1,269 ca, 9 tháng, 2.000 draws, block=3, CI chứa 0. Political: n=286, 9 tháng, điểm seed42; CI riêng ablation không được cung cấp trong S11/S4. | Full-study CI chứa 0. Political chênh điểm ước lượng +.00868; không được gắn CI LR−HGB của Political cho phép ablation. | **THIẾU COVERAGE-SUPPORT** | Thiếu CI paired riêng cho Political `hier_lr_dynamic` vs `A_no_dynamics_matched`; cần bảng paired contrasts theo cohort cho ablation. | “Tăng” chỉ đúng theo điểm ước lượng. Chưa có CI để nói tăng có ổn định/đáng tin cậy qua tháng. | Viết rõ “điểm ước lượng Political cao hơn 0,0087 ở seed 42; chưa có CI riêng cho ablation Political trong nguồn S4/S11 đã dẫn”. |
+| M4 | LR so HGB qua năm cohort và số tháng LR dẫn | LR dẫn 4/5 cohort; đảo chiều Ideological −0,0398; CI cả năm chứa 0. Số tháng nêu: Full-study 5/9, Admissions 7/21, Hockey 7/21. | `comparisons.csv`: full-study +.0236925 [−.0827998;.0983841], months higher=5; political +.0189916 [−.2631091;.2100796], months higher=4; ideological −.0398163 [−.0738960;.0179178], months higher=4; admissions +.0095390 [−.0273008;.0510741], months higher=7; hockey +.0106029 [−.0267869;.0558863], months higher=7. `per_month_macro_f1.csv` full-study: 5 thắng, 0 hòa, 4 thua. `evaluation_results/monthly.csv` seed42: Admissions 7 thắng, 0 hòa, 14 thua; Hockey 7 thắng, 2 hòa, 12 thua. | Mỗi cohort có support/tháng trong `comparisons.csv`: 1,269/9; 286/9; 493/9; 843/21; 914/21. Tất cả 5 CI LR−HGB chứa 0. Số tháng “higher” là tháng LR có Macro-F1 cao hơn nghiêm ngặt, không tính hòa. | CI đầy đủ cho 5 cohort. Hòa: full-study 0; Admissions 0; Hockey 2 (trong 21 tháng). | **KHỚP SỐ, SAI DIỄN GIẢI** | Storyboard/CSV chỉ nói 5/9 hoặc 7/21, không liệt kê Political 4/9 và Ideological 4/9; cần nêu đủ 5 cohort hoặc giải thích phạm vi chọn. | Bỏ qua Political/Ideological khi mô tả số tháng có thể khiến phạm vi bị hiểu là chỉ chọn cohort thuận lợi. Câu “dẫn 7/21” không có nghĩa các tháng còn lại đều thua: Hockey có 2 hòa. | Nêu đủ: Full-study 5/9 (0 hòa), Political 4/9 (chưa có tháng-level đối chiếu trong S12 được liệt kê; `comparisons.csv` báo 4/9), Ideological 4/9 (tương tự), Admissions 7/21 (0 hòa), Hockey 7/21 (2 hòa). Phân biệt `months_hierarchical_higher` với tháng không cao hơn. |
+| M5 | History-conditional LR không đạt 4 kiểm tra | −.0036 Admissions; −.0004 Hockey; không đạt cả bốn; Hockey false dissolve 80→110; tăng ở 3/4 so sánh. | `decisions.csv`: Admissions vs LR −.00360897, CI [−.0087789;.0144155], guard=True, fail; Admissions vs HGB +.0059300, CI [−.0299509;.0612093], guard=False, fail; Hockey vs LR −.00042378, CI [−.0095881;.0123812], guard=False, fail; Hockey vs HGB +.0101791, CI [−.0263731;.0509255], guard=False, fail. `event_diagnostics.csv`: seed42 Admissions LR=158, history=136 (giảm); Admissions HGB=82→136 (tăng); Hockey LR=80→110 (tăng); Hockey HGB=41→110 (tăng). Cùng số ở seed 43/44. | 4 so sánh, mỗi cohort n=843/914, 21 tháng. CI cả bốn chứa 0. Guard all seeds chỉ True ở Admissions vs LR. | Tiêu chí nghiệm thu được ghi trong `storytelling_vi.md`: cận dưới CI >0 và không tăng dissolve false alarm ở mọi seed. `decisions.csv` có CI, `dissolve_guard_all_seeds`, `decision`; 4/4 fail. `event_diagnostics.csv` chứng minh tăng 3/4. | **KHỚP** | Không thiếu số liệu trọng yếu. | Không nên nói chỉ “vì CI chứa 0”: 3/4 còn vi phạm guard; chỉ một đối chứng có guard=True nhưng vẫn fail vì CI không vượt 0. | Giữ cả hai điều kiện nghiệm thu trong phần giải thích; nói rõ 3/4 tăng false alarms và 4/4 không đạt. |
+| M6 | Grow+merge bị dự báo dissolve; sensitivity ngưỡng 0,10→0,05 | Full-study 22/34 LR, 21/34 HGB; Hockey 30/40, 34/40; Admissions 5/12, 9/12. 0,10→0,05: 623 chuyển unresolved; 68 rời tập điểm; F1 .4117→.4136 trên 1,201 ca. | `per_class_mean.csv` full-study: LR grow to_dissolve=14 + merge=8 =22/34; HGB grow=12 + merge=9=21/34. `grow_merge_to_dissolve_summary.csv`: Admissions LR 5/12, HGB 9/12; Hockey LR 30/40, HGB 34/40. `ged_frozen_prediction_sensitivity.csv`: original_n=1,269; common_n=1,201; removed_n=68; LR common F1 .4135618; original F1 .4117379. `docs/WEEK6...` §3: 623 unresolved ở ngưỡng 0.05; censored không trộn vào mẫu số. 1,269−68=1,201. | Full-study support 34 = grow 19 + merge 15; Admissions 12 = 6+6; Hockey 40=16+24. Sensitivity: 1,269→1,201, removed 68. S8 không có Political/Ideological. | Không có CI cho tỷ lệ grow+merge→dissolve (mô tả seed42, ba seed giống nhau). Sensitivity F1 là cùng tập chung 1,201; không phải so sánh trên 1,269. | **THIẾU COVERAGE-SUPPORT** | CSV cột `n_cases` gộp 34;12;40;68, nhưng 68 là số ca bị loại khỏi tập tính điểm, không phải support grow+merge. S8 chỉ có ba cohort. Không có tỷ lệ lỗi tương ứng Political/Ideological trong S8. | Có thể đọc nhầm 68 là support lỗi hoặc gán số liệu ba cohort cho cả năm cohort. Không được suy ra Political/Ideological không có dữ liệu; chỉ xác nhận chúng vắng trong bảng S8 được dẫn. | Tách `68 removed from scoring set` khỏi support 34/12/40. Ghi rõ bảng grow+merge→dissolve chỉ báo cáo Full-study, Admissions, Hockey; Political/Ideological chưa có kết quả tương ứng trong S8. |
+
+## Chi tiết kiểm chứng theo thông điệp
+
+### M1 — coverage, censored, test cuối
+
+- `docs/WEEK6_LEAKAGE_COVERAGE_CI_RECHECK.md`, §3 định nghĩa: community-month coverage = `eligible / (eligible + unresolved)`; censored được đếm riêng và loại khỏi mẫu số.
+- Tổng: 7.490 + 4.072 = 11.562; 7.490/11.562 = 64,78%; 4.072/11.562 = 35,22%. 183 censored nằm ngoài mẫu số.
+- `B_coverage_by_size.csv`, hàng `>20`: resolved=374, unresolved=247, observed_transitions=621. Vì 621=374+247 nên tỷ lệ là 374/(374+247)=374/621=60,2%; censored_separate=13.
+- `per_class_mean.csv`: `B1_majority`, support dissolve=1.167 và `to_dissolve=1.167`; `overall.csv`: Macro-F1=0,159688. 1.167/1.269=91,96% Accuracy nếu majority luôn dự đoán dissolve.
+- Trâm tách phạm vi rõ: 45 tháng dùng cho coverage; 9 tháng/1.269 ca (2018-01..09) dùng cho phân phối nhãn test cuối. Hình 1 cũng có hai panel riêng.
+
+### M2 — baseline, cấu hình LR phẳng, đánh đổi
+
+Các điểm Macro-F1 từ `overall.csv` (mỗi seed 42/43/44 cùng giá trị):
+- `B1_majority` 0,159688; `B1_persistence` 0,156156.
+- `flat_lr_dynamic` 0,361585 (LR phẳng hiệu chỉnh, C=0,1, không class weight).
+- `hier_hgb_static` 0,372762.
+- `hier_hgb_dynamic` 0,388045.
+- `hier_lr_dynamic` 0,411738.
+- `A_flat_matched` 0,332147 (C=1,0, balanced).
+- `A_no_dynamics_matched` 0,364298.
+
+Đối chứng trong `cohort_contrasts.csv`:
+- LR hai tầng động − `A_flat_matched`: +0,0795907; CI [+0,0291098;+0,1106045].
+- LR hai tầng động − `hier_hgb_static`: +0,0389755; CI [+0,0056170;+0,0744499].
+- LR hai tầng động − `A_no_dynamics_matched`: +0,0474395; CI [−0,0123859;+0,0955301].
+- LR hai tầng động − `hier_hgb_dynamic`: +0,0236925; CI [−0,0827998;+0,0983841].
+
+Đánh đổi `per_class_mean.csv`:
+- `A_flat_matched`: grow recall=0,5263; dissolve `to_dissolve`=664/1.167.
+- `hier_lr_dynamic`: grow recall=0,1579; dissolve `to_dissolve`=1.103/1.167.
+- So sánh này là giữa LR phẳng khớp cấu hình và LR hai tầng động, không phải flat LR hiệu chỉnh.
+
+### M3 — ablation và đủ năm cohort
+
+- `cohort_contrasts.csv` có 5 cohort nhưng cột primary/reference trong cả năm dòng đều là `hier_lr_dynamic` so với `hier_hgb_dynamic`; không có CI ablation cho Political ở đây.
+- LR−HGB (không phải ablation), đủ năm cohort:
+  - full-study: +0,023692; CI [−0,082800;+0,098384].
+  - political: +0,018992; CI [−0,263109;+0,210080].
+  - ideological: −0,039816; CI [−0,073896;+0,017918].
+  - admissions: +0,009539; CI [−0,027301;+0,051074].
+  - hockey: +0,010603; CI [−0,026787;+0,055886].
+- `external_history_replication_results.json`, `metrics_seed42`: Political LR động=0,3690119; bỏ dynamics=0,3776943; chênh điểm +0,0086824 theo hướng bỏ dynamics. File không cung cấp CI paired cho cặp này.
+- Vì vậy không được dùng CI Political LR−HGB để nói về CI Political ablation. Cần output paired bootstrap ablation theo Political (cùng khóa mẫu, tháng, seed và protocol).
+
+### M4 — đủ cohort, tháng thắng và hòa
+
+- `comparisons.csv` cho năm cohort và CI LR−HGB như trên; cả năm CI đều chứa 0.
+- `months_hierarchical_higher` trong `comparisons.csv` lần lượt: Full-study 5; Political 4; Ideological 4; Admissions 7; Hockey 7.
+- Đối chiếu trực tiếp `per_month_macro_f1.csv` trên Full-study: LR thắng 5/9, hòa 0, thua 4.
+- Đối chiếu `history_rule_baselines_20261130/evaluation_results/monthly.csv` seed42:
+  - Admissions: LR thắng 7/21, hòa 0, thua 14.
+  - Hockey: LR thắng 7/21, hòa 2, thua 12.
+- “7/21 tháng dẫn” là số tháng LR có Macro-F1 lớn hơn HGB, không tính hòa. Ở Hockey có 2 tháng hòa, nên không thể mô tả 14 tháng còn lại đều là tháng HGB thắng.
+- S12 được liệt kê có monthly rows cho Full-study (file week4) và Admissions/Hockey (file history-rule); không có monthly rows Political/Ideological trong hai file này. `comparisons.csv` có trường months_hierarchical_higher=4 cho mỗi cohort, nhưng không cung cấp tháng cụ thể.
+
+### M5 — tiêu chí nghiệm thu và dissolve false alarms
+
+`decisions.csv` có đủ cột `delta_rule_minus_comparator`, `ci_low`, `ci_high`, `dissolve_guard_all_seeds`, `decision`.
+- Admissions vs LR: −0,003609; CI [−0,008779;+0,014416]; guard=True; fail.
+- Admissions vs HGB: +0,005930; CI [−0,029951;+0,061209]; guard=False; fail.
+- Hockey vs LR: −0,000424; CI [−0,009588;+0,012381]; guard=False; fail.
+- Hockey vs HGB: +0,010179; CI [−0,026373;+0,050926]; guard=False; fail.
+`event_diagnostics.csv`, seed 42 (các seed 43/44 cùng giá trị):
+- Admissions: history 136 so với LR 158 (giảm); so với HGB 82 (tăng).
+- Hockey: history 110 so với LR 80 (tăng); so với HGB 41 (tăng).
+=> tăng ở 3/4 phép so sánh. Câu “tăng từ 80 lên 110 trên Hockey so với LR” khớp.
+
+### M6 — ba cohort có trong S8, ngưỡng, c26
+
+**Grow+merge→dissolve:**
+- Full-study: `per_class_mean.csv`: grow support=19, LR to_dissolve=14; merge support=15, LR=8; tổng 22/34. HGB grow=12, merge=9; tổng 21/34.
+- Admissions: S8, support=12; LR 5/12; HGB 9/12.
+- Hockey: S8, support=40; LR 30/40; HGB 34/40.
+- S8 `grow_merge_to_dissolve_summary.csv` chỉ có `college-admissions-001` và `hockey-community-001`; Full-study được lấy từ S2. Không có dòng Political hoặc Ideological trong S8. Nguồn được mở không cho biết tỷ lệ lỗi grow+merge→dissolve của hai cohort này; không được kết luận không có dữ liệu ở nơi khác.
+
+**Sensitivity threshold:**
+- `ged_frozen_prediction_sensitivity.csv`, dòng `dissolve_threshold=0.05`, `hier_lr_dynamic`: original_n=1.269; common_n=1.201; removed_n=68; original_f1=0,4117379; alternative_labels_common_f1=0,4135618.
+- 1.269−68=1.201, khớp.
+- `docs/WEEK6_LEAKAGE_COVERAGE_CI_RECHECK.md` §3 nêu 623 unresolved khi giảm dissolve threshold từ 0,10 xuống 0,05; đây là toàn bộ 11.562 chuyển tiếp. 68 là số test cases rời tập scoring, khác 623.
+- Trong CSV của Trâm, cột `n_cases` đang chứa 34; 12; 40; 68. Số 68 không phải support grow+merge; cần tách riêng cột “removed from scoring”.
+
+**Hai ca c26, seed42:**
+- `representative_12_cases.csv` và `grow_merge_to_dissolve_cases.csv` xác nhận Admissions: `cohort=college-admissions-001`, `reference_id=prospective-ideological-v1:a3706b412806cd2fc59bcbb10880b648cfe9151d7977b87cd8265ac1c53c1340`, `feature_month=2017-02`, `community_id=c26`, `label_month=2017-03`, `y_true=grow`, `size=2`, LR=`dissolve`, HGB=`dissolve`, seed42.
+- Hockey: `cohort=hockey-community-001`, `reference_id=prospective-ideological-v1:489310f897b7807f8ae97e01adf9482bb2fa15e1b0738ea45af5b4db04dfcb5a`, `feature_month=2017-07`, `community_id=c26`, `label_month=2017-08`, `y_true=grow`, `size=3`, LR=`grow`, HGB=`dissolve`, seed42.
+- Đây là hai khóa ca khác nhau; `community_id=c26` không đủ định danh. Ca Admissions không chứng minh LR kém HGB vì cả hai cùng sai; ca Hockey là một ví dụ LR đúng/HGB sai được chọn theo quy tắc minh họa. Không ca nào là mẫu ngẫu nhiên để ước lượng tỷ lệ lỗi.
+
+## 1. Cohort inventory: cohort nào xuất hiện/bị bỏ
+
+Nguồn `cohort_inventory.csv` có 5 cohort:
+
+| Cohort | Số ca | Tháng | Thông điệp Trâm | Kết quả LR−HGB (comparisons.csv) | Bị bỏ/không trình bày |
+|---|---:|---:|---|---|---|
+| full-study | 1.269 | 9 | M1, M2, M3, M4, M6 | +0,0237; CI [−0,0828;+0,0984]; LR cao điểm ước lượng | Không |
+| political | 286 | 9 | M3, M4 | +0,0190; CI [−0,2631;+0,2101]; LR cao điểm ước lượng | Bị bỏ khỏi bảng tỷ lệ grow+merge→dissolve S8; có trong M3/M4 |
+| ideological | 493 | 9 | M4 | −0,0398; CI [−0,0739;+0,0179]; LR thấp hơn điểm ước lượng | Bị bỏ khỏi bảng tỷ lệ grow+merge→dissolve S8; M3 không báo ablation |
+| admissions | 843 | 21 | M4, M5, M6 | +0,0095; CI [−0,0273;+0,0511]; LR cao điểm ước lượng | Không |
+| hockey | 914 | 21 | M4, M5, M6 | +0,0106; CI [−0,0268;+0,0559]; LR cao điểm ước lượng | Không |
+
+Bằng chứng chọn cohort cần lưu ý: bảng grow+merge→dissolve S8 chỉ báo cáo Admissions và Hockey; phần Full-study lấy từ S2; Political/Ideological không có kết quả tương ứng trong S8. M4 lại báo đủ 5 cohort, trong đó Ideological đảo chiều điểm ước lượng. Đây là mô tả phạm vi trình bày, không tự nó chứng minh chọn cohort có lợi.
+
+## 2. Full-study có chồng lấn với bốn cohort con không?
+
+**CHƯA XÁC MINH.** `cohort_inventory.csv` chỉ có cohort, unique_cases, khoảng label_month và metadata; không có danh sách khóa ca hay ma trận giao giữa cohort.
+
+Số lượng và tháng:
+- full-study: 1.269, 2018-01 đến 2018-09.
+- political: 286, cùng 9 tháng.
+- ideological: 493, cùng 9 tháng.
+- admissions: 843, 2017-01 đến 2018-09.
+- hockey: 914, 2017-01 đến 2018-09.
+
+Không thể suy ra không chồng lấn chỉ vì tên cohort khác nhau hoặc vì số lượng khác nhau. Cần row-level manifest cho từng cohort với khóa ổn định (cohort/reference_id/feature_month/community_id/label_month/label_reference_id) để tính giao, hợp và kiểm tra full-study là cohort độc lập hay là tập lồng/chồng lấn.
+
+Bản Trâm gọi “cohort gốc/main cohort” là tập 1.269 ca, 9 tháng. `cohort_inventory.csv` gọi tập cùng quy mô/khoảng tháng là `full-study`; `comparisons.csv` cũng ghi `full-study`, cases=1.269, months=9 và điểm LR/HGB trùng với kết quả “cohort gốc” trong S4. Đây là bằng chứng nhất quán về tên gọi, support và khoảng thời gian; **chưa đủ để chứng minh đồng nhất tuyệt đối từng khóa ca** nếu không đối chiếu row-level keys.
+
+## 3. Kiểm tra 5 hình VI theo PDF-5 và SHA256SUMS
+
+Đã mở trực tiếp 5 ảnh trong `reports/storytelling/figures/vi/`, không suy từ tên file.
+
+| Hình | Tiêu đề nêu kết quả? | Support/CI | Trả lời câu hỏi? | Kiểm PDF-5 |
+|---|---|---|---|---|
+| fig1 | Có: 64,78% chuyển tiếp gắn nhãn; 91,96% ca cuối dissolve | Có: 7.490/11.562; nhóm >20 n=621; test n=1.269/9 tháng; không cần CI | Có: độ phủ và mất cân bằng nhãn ra sao? | Đạt về thông điệp và phạm vi; chú thích nêu nguồn. |
+| fig2 | Có: LR hai tầng 0,4117; CI trên 0 trước LR phẳng khớp và HGB tĩnh | Có: n=1.269, 9 tháng, 2.000 bootstrap; CI bốn đối chứng được ghi | Có: kiến trúc hai tầng/đặc trưng lịch sử đóng góp thế nào? | Đạt; cần giữ phân biệt flat LR hiệu chỉnh với matched LR. |
+| fig3 | Có: LR dẫn 4/5, đảo chiều Ideological, mọi CI chứa 0 | Có: n từng cohort, 5 cohort; CI 95% từng cohort | Có: ưu thế LR có ổn định qua cohort không? | Đạt; nhưng nên bổ sung count tháng Political/Ideological nếu đưa claim về tháng. |
+| fig4 | Có: quy tắc lịch sử không đạt 4 kiểm tra | Có: n=843/914, 21 tháng; 4 CI; số false alarms seed42 | Có: rule có đạt tiêu chí nghiệm thu không? | Đạt; hình thể hiện cả CI và guard/error count. |
+| fig5 | Có: grow/merge bị dự báo dissolve trên Full-study và Hockey | Có: support 34/40/12 và tỷ lệ; panel trái n=1.269; không có CI cho tỷ lệ lỗi seed42 | Có: lỗi tập trung ở lớp/cohort nào và threshold sensitivity ra sao? | Một phần: panel trái có class F1; panel phải có support và tỷ lệ 3 cohort. Threshold 0,10→0,05 không được thể hiện trong hình, chỉ nằm trong phần văn bản. |
+
+**SHA256:** `SHA256SUMS.txt` liệt kê 5 checksum:
+- fig1 `e455dd15a4600e3a9bb06ea5e49a2999275ac7fd3c052409889dd4f4396b4896`
+- fig2 `6890f087ae5a2dad14a34dbaab274a182e201580bcaf6650278e312e0ca27228`
+- fig3 `06c126261fd056a10b44f3442927f396b20d097b53479181de4f95157daee6a1`
+- fig4 `d744ea029b4aca8a34ab1b8844b4eeb20a2fc621d09a82c2a860bc175c41560c`
+- fig5 `fd78d2c06c819b09134b48274f26e733b306e9254a04377dd97da78e1e8f99aa`
+
+**THIẾU:** Chưa xác minh được SHA-256 thực tế của bytes ảnh với các giá trị trong SHA256SUMS bằng công cụ hiện có trong lượt kiểm tra này. Vì vậy không đánh dấu checksum là khớp; cần tải đúng 5 ảnh từ commit d36a27a và chạy `sha256sum -c SHA256SUMS.txt` trong working tree.
+
+## 4. Chỗ nêu nguyên nhân nhưng chưa có bằng chứng
+
+1. Mô tả “nhiều trường hợp grow và merge bị dự báo thành dissolve” là mô tả đầu ra dự đoán; chưa chứng minh nguyên nhân đến từ nhãn, feature, cấu trúc mô hình hay mất cân bằng.
+2. Bản Trâm tự ghi: “nhóm chưa có thí nghiệm tách riêng ảnh hưởng của độ nhạy ngưỡng nhãn với hiện tượng dự báo dissolve ở tầng đầu.” Vì vậy không được quy lỗi dự đoán dissolve cho ngưỡng tracker.
+3. `history_conditional_lr_v1` không đạt nghiệm thu là kết quả đo được; không có bằng chứng cho một cơ chế nguyên nhân sâu hơn ngoài các guard/CI đã ghi.
+4. Việc LR dẫn/không dẫn HGB qua cohort không chứng minh “lịch sử tương tác” là nguyên nhân của chênh lệch; M3 ablation Political còn thiếu CI.
+5. Các ca `c26` là ca minh họa được chọn theo selection_rule, không phải mẫu đại diện. Không suy ra cơ chế lỗi hoặc tỷ lệ lỗi toàn bộ từ hai ca này.
+
+## 5. Có coi tracker label hoặc đúng/sai mô hình là sự thật xã hội không?
+
+- Trong phần định nghĩa đầu `storytelling_vi.md`, Trâm ghi `dissolve` chỉ có nghĩa tracker không tìm thấy cộng đồng kế thừa đủ mạnh ở tháng sau, không đồng nghĩa nhóm xã hội ngoài đời biến mất. Đây là giới hạn diễn giải đúng.
+- Trong phần Results, các từ “nhãn thật”, “dự báo đúng/sai”, “dissolve thật” được dùng theo nghĩa nhãn tracker và đối chiếu dự báo với nhãn đó. Tuy nhiên cần thêm một nhắc chú thích gần Hình 5/các ca ví dụ rằng “đúng/sai” là đúng/sai so với tracker label, không phải ground truth xã hội độc lập.
+- `method_details.json` ghi `target_scope`: “GED-adapted tracker labels, not independent social ground truth”. Đây là căn cứ trực tiếp rằng target là nhãn tracker.
+- Không thấy câu nào trong phần storytelling khẳng định `dissolve` chứng minh nhóm xã hội ngoài đời tan rã; ngược lại có câu giới hạn rõ.
+
+## Phiên bản nguồn: file nào đã có tại Atlas Release tag?
+
+Đối chiếu các đường dẫn S1–S14 với tag `community-explorer-data-v1` (`fff7c004675910e8993aba021a7cc2a7e959b808`):
+
+**Đã có tại tag:**
+- `docs/RESULTS.md`
+- `reports/combined-midterm2-20261111/B_coverage_by_size.csv`
+- `reports/tables/history-rule-closure-v1/decisions.csv`
+- `reports/tables/history-rule-closure-v1/event_diagnostics.csv`
+- `reports/tables/tram_cohort_paired_analysis_20261206/grow_merge_to_dissolve_summary.csv`
+- `reports/tables/tram_cohort_paired_analysis_20261206/representative_12_cases.csv`
+- `reports/tables/tram_cohort_paired_analysis_20261206/grow_merge_to_dissolve_cases.csv`
+- `reports/tables/sna-feedback-20261111/external_history_replication_results.json`
+- `notebooks/core/05_temporal_activity_study.ipynb`
+- `reports/tables/week4-comparison-20261111/per_month_macro_f1.csv`
+- `reports/tables/history_rule_baselines_20261130/evaluation_results/monthly.csv`
+- `reports/tables/sna-feedback-20261111/ged_frozen_prediction_sensitivity.csv`
+
+**Chỉ có sau tag (không tìm thấy tại tag, có tại commit d36a27a):**
+- `reports/tables/report-evidence-closure/per_class_mean.csv` (S2)
+- `reports/tables/report-evidence-closure/overall.csv` (S3)
+- `reports/tables/report-evidence-closure/cohort_contrasts.csv` (S4)
+- `reports/tables/report-evidence-closure/cohort_inventory.csv` (S5)
+- `reports/tables/report-evidence-closure/method_details.json` (S9)
+- `reports/tables/cross-cohort-evidence/comparisons.csv` (S14)
+- `docs/WEEK6_LEAKAGE_COVERAGE_CI_RECHECK.md` (bổ sung kiểm denominator/CI, không nằm trong S1–S14 nhưng được dùng cho kiểm M1/M6)
+
+**Lưu ý phiên bản:** Các số mới trong M2–M4 và một phần M6 phụ thuộc các bảng S2–S5/S9/S14 không có tại Atlas Release tag. Không được ghép ảnh Atlas Release tag với các số ở commit d36a27a mà không kiểm tra version/manifest tương ứng.
+
+## Nguồn đã mở tại commit d36a27a
+
+- S1 `docs/RESULTS.md`; `reports/combined-midterm2-20261111/B_coverage_by_size.csv`
+- S2 `reports/tables/report-evidence-closure/per_class_mean.csv`
+- S3 `reports/tables/report-evidence-closure/overall.csv`
+- S4 `reports/tables/report-evidence-closure/cohort_contrasts.csv`
+- S5 `reports/tables/report-evidence-closure/cohort_inventory.csv`
+- S6 `reports/tables/history-rule-closure-v1/decisions.csv`
+- S7 `reports/tables/history-rule-closure-v1/event_diagnostics.csv`
+- S8 `reports/tables/tram_cohort_paired_analysis_20261206/grow_merge_to_dissolve_summary.csv`
+- S9 `reports/tables/report-evidence-closure/method_details.json`
+- S10 `reports/tables/tram_cohort_paired_analysis_20261206/representative_12_cases.csv`
+- S11 `reports/tables/sna-feedback-20261111/external_history_replication_results.json`; `notebooks/core/05_temporal_activity_study.ipynb`
+- S12 `reports/tables/week4-comparison-20261111/per_month_macro_f1.csv`; `reports/tables/history_rule_baselines_20261130/evaluation_results/monthly.csv`
+- S13 `reports/tables/sna-feedback-20261111/ged_frozen_prediction_sensitivity.csv`
+- S14 `reports/tables/cross-cohort-evidence/comparisons.csv`
+
+## Giới hạn kiểm tra còn lại
+
+1. SHA256 bytes của 5 hình VI chưa được tính lại; chỉ đọc manifest và mở ảnh.
+2. Chưa có CI paired riêng cho ablation Political.
+3. Chưa có row-level keys để chứng minh Full-study và bốn cohort con chồng lấn/không chồng lấn.
+4. Chưa có bảng grow+merge→dissolve cho Political và Ideological trong S8; không được suy rằng không có dữ liệu ở nguồn khác.
+5. Không xác minh được CI/tháng cụ thể của Political và Ideological từ hai file monthly được S12 dẫn; `comparisons.csv` chỉ có tổng `months_hierarchical_higher=4` mỗi cohort.
+---
+**Trạng thái file:** DRAFT kiểm tra chéo; không sửa nội dung hay artifact của Trâm.
